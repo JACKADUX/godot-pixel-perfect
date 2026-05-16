@@ -1,4 +1,4 @@
-
+一些设置与注意事项
 
 # ProjectSetting 项目设置
 Application
@@ -22,3 +22,4 @@ Display
 
 # 另外
 	为了在 subpixel_viewer.gd 中获取玩家移动速度，需要将玩家加到 "PLAYER" 组中。
+	

@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://mxwtstyoeh2f"]
 
+[ext_resource type="Script" uid="uid://utrwar0aesm3" path="res://world/world.gd" id="1_4717r"]
 [ext_resource type="Texture2D" uid="uid://bfhghg4h3gm4q" path="res://assets/scene.png" id="1_tcf2h"]
 [ext_resource type="PackedScene" uid="uid://bij0sqp0iuu3y" path="res://world/player.tscn" id="2_tcf2h"]
+[ext_resource type="Texture2D" uid="uid://gakjefw74cna" path="res://icon.svg" id="4_h5o24"]
 
-[node name="World" type="Node" unique_id=753380302]
+[node name="World" type="Node2D" unique_id=461098521]
+script = ExtResource("1_4717r")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=231665143]
 rotation = 0.16929694
@@ -15,3 +18,8 @@ position = Vector2(86, 68)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=501178365]
 process_callback = 0
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1633742788]
+position = Vector2(265.5, 155)
+scale = Vector2(0.1171875, 0.109375)
+texture = ExtResource("4_h5o24")
