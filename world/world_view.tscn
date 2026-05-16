@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dc5cw3cb3enbn"]
+
+[ext_resource type="Shader" uid="uid://d07hyjlcunf6n" path="res://assets/shaders/pixel_view.gdshader" id="1_s7rqu"]
+[ext_resource type="PackedScene" uid="uid://mxwtstyoeh2f" path="res://world/world.tscn" id="1_xr8t7"]
+[ext_resource type="Script" uid="uid://dtavau8dj0tsb" path="res://world/subpixel_viewer.gd" id="2_s7rqu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s7rqu"]
+shader = ExtResource("1_s7rqu")
+shader_parameter/cam_offset = Vector2(0, 0)
+shader_parameter/zoom = 2.0000000298024
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/use_smooth = 0.0
+
+[node name="WorldView" type="Control" unique_id=444389206]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=304928719]
+texture_filter = 1
+material = SubResource("ShaderMaterial_s7rqu")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("2_s7rqu")
+delay_amount = 5.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=707505272]
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(420, 420)
+render_target_update_mode = 4
+
+[node name="World" parent="SubViewportContainer/SubViewport" unique_id=753380302 instance=ExtResource("1_xr8t7")]

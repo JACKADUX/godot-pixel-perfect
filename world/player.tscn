@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bij0sqp0iuu3y"]
+
+[ext_resource type="Script" uid="uid://dld3vhtu14ldg" path="res://world/player.gd" id="1_p4qmb"]
+[ext_resource type="Texture2D" uid="uid://b7n1f32csqiy6" path="res://assets/Submolok.png" id="2_mmw4h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5o24"]
+atlas = ExtResource("2_mmw4h")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4nodc"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1589298435]
+script = ExtResource("1_p4qmb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=988345852]
+texture = SubResource("AtlasTexture_h5o24")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1792893622]
+shape = SubResource("CircleShape2D_4nodc")
